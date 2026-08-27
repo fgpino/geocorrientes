@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Mapa interactivo de centrales eléctricas argentinas basado en CAMMESA y fuentes geográficas públicas." />
+  <title>Centrales Eléctricas Argentinas</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.1.0/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="site-title">Centrales Eléctricas Argentinas</h1>
+      <p id="site-subtitle">Infraestructura de generación eléctrica</p>
+    </div>
+    <div class="top-actions">
+      <button id="btn-missing" class="btn secondary">Centrales sin ubicación</button>
+      <button id="btn-method" class="btn">Metodología y cobertura</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Cobertura de datos">
+    <div class="stat"><strong id="stat-cammesa">—</strong><span>códigos CENTRAL en fuente</span></div>
+    <div class="stat"><strong id="stat-map">—</strong><span>con alguna coordenada</span></div>
+    <div class="stat"><strong id="stat-missing">—</strong><span>sin ningún indicio geográfico</span></div>
+    <div class="stat"><strong id="stat-coverage">—</strong><span>cobertura geográfica</span></div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <h2>Filtros</h2>
+        <button id="btn-reset" class="link-button">Restablecer</button>
+      </div>
+
+      <label class="field-label" for="search">Central, código o agente</label>
+      <input id="search" class="text-input" type="search" placeholder="Ej.: Yacyretá, YACY..." />
+
+      <label class="field-label" for="province">Provincia</label>
+      <select id="province" class="select"><option value="">Todas</option></select>
+
+      <div class="filter-block">
+        <div class="field-label">Tipo de generación</div>
+        <div id="type-filters" class="checks"></div>
+      </div>
+
+      <div class="filter-block">
+        <div class="field-label">Calidad de ubicación</div>
+        <div id="quality-filters" class="checks"></div>
+      </div>
+
+      <div class="filter-block">
+        <label class="field-label" for="capacity">Potencia mínima (MW)</label>
+        <div class="range-row"><input id="capacity" type="range" min="0" max="3000" value="0" step="10" /><output id="capacity-value">0 MW</output></div>
+        <small>La potencia se toma de OSM cuando está disponible; las centrales sin dato no se excluyen con 0 MW.</small>
+      </div>
+
+      <div class="filter-result"><strong id="filtered-count">—</strong> registros visibles</div>
+
+      <div class="legend-block">
+        <div class="field-label">Simbología</div>
+        <div id="legend"></div>
+      </div>
+
+      <div class="sidebar-note">
+        <strong>Mapa base:</strong> Argenmap — Instituto Geográfico Nacional.<br>
+        Se muestran también coordenadas provisorias o aproximadas, identificadas como tales y con su criterio de construcción. Sólo quedan fuera del mapa las centrales sin ningún indicio geográfico.
+      </div>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div id="map-error" class="map-error hidden"></div>
+      <div id="detail-panel" class="detail-panel hidden">
+        <button id="detail-close" aria-label="Cerrar">×</button>
+        <div id="detail-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-method" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="method-title">
+    <div class="modal-card wide">
+      <button class="modal-close" data-close="modal-method">×</button>
+      <h2 id="method-title">Metodología, cobertura y disclaimer</h2>
+      <div id="disclaimer"></div>
+      <h3>Fuentes</h3>
+      <div id="sources-list" class="sources-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-missing" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="missing-title">
+    <div class="modal-card wide">
+      <button class="modal-close" data-close="modal-missing">×</button>
+      <h2 id="missing-title">Centrales/registros sin ningún indicio geográfico</h2>
+      <p>Estos registros existen en el universo CAMMESA considerado, pero no se encontró ninguna coordenada ni referencia geográfica utilizable, aunque fuese provisoria. Las coordenadas aproximadas, estimadas o con revisión pendiente sí se muestran en el mapa y se identifican expresamente en la ficha de cada central.</p>
+      <input id="missing-search" class="text-input" type="search" placeholder="Buscar en la lista..." />
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CENTRAL</th><th>Nombre</th><th>Provincia</th><th>Tipo</th><th>Motivo</th></tr></thead>
+          <tbody id="missing-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

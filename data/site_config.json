@@ -1,0 +1,31 @@
+{
+  "site_title": "GeoCorrientes",
+  "site_subtitle": "Centrales electricas de la Provincia de Corrientes - CAMMESA y fuentes geograficas publicas",
+  "map_base": "argenmap_ign",
+  "map_style_url": "https://tiles.openfreemap.org/styles/liberty",
+  "argenmap_variant": "estandar",
+  "argenmap_tile_url": "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG%3A3857@png/{z}/{x}/{y}.png",
+  "argenmap_scheme": "tms",
+  "argenmap_tile_size": 256,
+  "argenmap_minzoom": 3,
+  "argenmap_maxzoom": 18,
+  "argenmap_attribution": "<a href=\"https://www.ign.gob.ar/AreaServicios/Argenmap/introduccion\" target=\"_blank\" rel=\"noopener\">Instituto Geográfico Nacional</a> | <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>",
+  "map_center": [
+    -58.83,
+    -28.66
+  ],
+  "map_zoom": 6.5,
+  "repo_name": "geoelectrico",
+  "site_id": "geocorrientes",
+  "site_scope": "PROVINCIAL",
+  "site_province": "Corrientes",
+  "modules": {
+    "centrales": true,
+    "novedades_po": false,
+    "potencia_po": false,
+    "energia_po": false,
+    "costos_po": false,
+    "combustibles_po": false
+  },
+  "generated_from_master": "GeoElectrico"
+}

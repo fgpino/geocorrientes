@@ -1,0 +1,22 @@
+{
+  "id": "geocorrientes",
+  "titulo": "GeoCorrientes",
+  "provincia": "Corrientes",
+  "ambito": "PROVINCIAL",
+  "repo": "geocorrientes",
+  "centro_mapa": [
+    -58.83,
+    -28.66
+  ],
+  "zoom_inicial": 6.5,
+  "modulos": {
+    "centrales": true,
+    "novedades_po": false,
+    "potencia_po": false,
+    "energia_po": false,
+    "costos_po": false,
+    "combustibles_po": false
+  },
+  "centrales_seleccionadas": 13,
+  "generado_desde": "Geoeléctrico / multi_sitio core"
+}

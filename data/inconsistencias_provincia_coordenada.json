@@ -1,0 +1,22 @@
+{
+  "provincia": "Corrientes",
+  "registros_excluidos": 1,
+  "motivo": "Provincia declarada y coordenada pertenecen a jurisdicciones diferentes. Requiere revisión manual.",
+  "records": [
+    {
+      "NRO": "339",
+      "ID_CAMMESA": "PROC|CTPROCAG|T|DI",
+      "CENTRAL": "PROC",
+      "NOMBRE": "Central Térmica PRESIDENCIA ROCA",
+      "AGENTE_NEMO": "CTPROCAG",
+      "PROVINCIA_DECLARADA": "Corrientes",
+      "PROVINCIA_SEGUN_COORDENADA": "Río Negro",
+      "LATITUD": "-38.9456403",
+      "LONGITUD": "-67.6003659",
+      "CALIDAD_PUBLICACION": "REVISAR",
+      "FUENTE_COORDENADA": "OSM_OPENINFRAMAP",
+      "ESTADO": "INCONSISTENTE",
+      "DETALLE": "PROVINCIA declarada 'Corrientes' no coincide con provincia según coordenada: Río Negro."
+    }
+  ]
+}
